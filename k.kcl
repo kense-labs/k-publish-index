@@ -1,6 +1,6 @@
 package {
     name = "publish_index"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K1951 K 主题索引编排 (行业与生态 / 内容出版)"

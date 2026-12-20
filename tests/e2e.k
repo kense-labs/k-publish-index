@@ -11,5 +11,10 @@ fn main() {
     let bad = publish_index::group_index(bad_init, pgs[..], 2);
     assert(!bad.ok && bad.rc == 2);
     assert(publish_index::index_diagnostic(bad.rc) == "invalid_term_initial_or_page");
+
+    let e1 = publish_index::group_index(init, pgs[..], 0);
+    assert(!e1.ok && e1.rc == 1);
+    assert(publish_index::index_diagnostic(0) == "ok");
+    assert(publish_index::index_diagnostic(1) == "empty_index_terms");
     print("E2E OK");
 }
