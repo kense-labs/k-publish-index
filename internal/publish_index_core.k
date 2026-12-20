@@ -1,4 +1,4 @@
-namespace core;
+namespace publish_index_core;
 
 import std;
 

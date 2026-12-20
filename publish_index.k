@@ -1,7 +1,7 @@
 namespace publish_index;
 
 import std;
-import .internal.core;
+import .internal.publish_index_core;
 
 struct IndexGroups {
     ok:          bool = false,
@@ -23,7 +23,7 @@ fn group_index(initials: const u8[:], pages: const i64[:], n: i64) -> IndexGroup
     var seen:   bool[26] = [false; 26];
     var groups: i64      = 0;
     for i in 0..n {
-        let bucket = core::letter_bucket(initials[i]);
+        let bucket = publish_index_core::letter_bucket(initials[i]);
         if bucket < 0 || pages[i] <= 0 {
             return IndexGroups { ok: false, rc: 2, .. };
         }
